@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маршрути поверхами — корпуси «А» і «Б»</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <div>
+      <h1><span id="floorTitle">1</span>-й поверх · корпуси «А» і «Б»</h1>
+      <p class="sub">Пошук маршруту між кабінетами <span id="floorRange">100–107</span></p>
+    </div>
+    <div class="route-chip" id="routeChip">
+      <span class="dot green"></span><span id="chipFrom">100</span>
+      <span class="arrow">→</span>
+      <span class="dot blue"></span><span id="chipTo">107</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="floors" id="floors" aria-label="Вибір поверху">
+    <button class="floor-btn active" type="button" data-floor="1" aria-pressed="true">1 поверх</button>
+    <button class="floor-btn" type="button" data-floor="2" aria-pressed="false">2 поверх</button>
+    <button class="floor-btn" type="button" data-floor="3" aria-pressed="false">3 поверх</button>
+    <button class="floor-btn" type="button" data-floor="4" aria-pressed="false">4 поверх</button>
+  </nav>
+
+  <section class="controls">
+    <label class="field">Звідки
+      <select id="from"></select>
+    </label>
+    <button class="swap" id="swap" title="Поміняти напрямок" aria-label="Поміняти напрямок">⇄</button>
+    <label class="field">Куди
+      <select id="to"></select>
+    </label>
+    <button class="go" id="go">Прокласти маршрут</button>
+    <p class="hint" id="hint">Натисніть кабінет на плані або оберіть у списках.</p>
+  </section>
+
+  <section class="map-card">
+    <svg class="plan" id="plan" viewBox="0 0 1000 314" preserveAspectRatio="xMidYMid meet" role="img" aria-label="План поверху з кабінетами">
+      <defs>
+        <clipPath id="mapClip">
+          <rect x="0" y="0" width="1000" height="280" rx="10"/>
+        </clipPath>
+      </defs>
+
+      <!-- план -->
+      <image href="plan.png" x="0" y="0" width="1000" height="280" clip-path="url(#mapClip)"/>
+
+      <!-- зони кабінетів -->
+      <g id="roomOverlays">
+        <rect class="room-hit" data-slot="0" x="131" y="190" width="97" height="62"/>
+        <rect class="room-hit" data-slot="1" x="228" y="190" width="91" height="62"/>
+        <rect class="room-hit" data-slot="2" x="319" y="190" width="94" height="62"/>
+        <rect class="room-hit" data-slot="3" x="413" y="190" width="91" height="62"/>
+        <rect class="room-hit" data-slot="4" x="504" y="190" width="91" height="62"/>
+        <rect class="room-hit" data-slot="5" x="595" y="190" width="91" height="62"/>
+        <rect class="room-hit" data-slot="6" x="686" y="190" width="93" height="62"/>
+        <rect class="room-hit" data-slot="7" x="779" y="190" width="89" height="62"/>
+      </g>
+
+      <!-- маршрут -->
+      <g id="routeGroup">
+        <path class="route-case" id="routeCase" pathLength="1" d=""/>
+        <path class="route" id="route" pathLength="1" d=""/>
+        <circle class="endpoint start-dot" id="dotStart" r="6" cx="0" cy="0"/>
+        <circle class="endpoint end-dot" id="dotEnd" r="6" cx="0" cy="0"/>
+      </g>
+
+      <!-- номери кабінетів -->
+      <g class="badge" data-slot="0" tabindex="0" role="button" aria-label="Кабінет 100">
+        <rect x="156.5" y="282" width="46" height="26" rx="7"/><text x="179.5" y="301">100</text>
+      </g>
+      <g class="badge" data-slot="1" tabindex="0" role="button" aria-label="Кабінет 101">
+        <rect x="250.5" y="282" width="46" height="26" rx="7"/><text x="273.5" y="301">101</text>
+      </g>
+      <g class="badge" data-slot="2" tabindex="0" role="button" aria-label="Кабінет 102">
+        <rect x="343" y="282" width="46" height="26" rx="7"/><text x="366" y="301">102</text>
+      </g>
+      <g class="badge" data-slot="3" tabindex="0" role="button" aria-label="Кабінет 103">
+        <rect x="435.5" y="282" width="46" height="26" rx="7"/><text x="458.5" y="301">103</text>
+      </g>
+      <g class="badge" data-slot="4" tabindex="0" role="button" aria-label="Кабінет 104">
+        <rect x="526.5" y="282" width="46" height="26" rx="7"/><text x="549.5" y="301">104</text>
+      </g>
+      <g class="badge" data-slot="5" tabindex="0" role="button" aria-label="Кабінет 105">
+        <rect x="617.5" y="282" width="46" height="26" rx="7"/><text x="640.5" y="301">105</text>
+      </g>
+      <g class="badge" data-slot="6" tabindex="0" role="button" aria-label="Кабінет 106">
+        <rect x="709.5" y="282" width="46" height="26" rx="7"/><text x="732.5" y="301">106</text>
+      </g>
+      <g class="badge" data-slot="7" tabindex="0" role="button" aria-label="Кабінет 107">
+        <rect x="800.5" y="282" width="46" height="26" rx="7"/><text x="823.5" y="301">107</text>
+      </g>
+    </svg>
+  </section>
+
+  <details class="campus-map" open>
+    <summary>Схема корпусів В, Г, Е та їдальні</summary>
+    <p class="campus-note">Блок Г повернуто на 90° проти годинникової стрілки, їдальню — на 180°. Схема складена з планів 1-го поверху за підписами блоків; блок В — у центрі, їдальня — над ним. Натисніть на схему, щоб відкрити її в повному розмірі.</p>
+    <a href="map.png" target="_blank" rel="noopener" title="Відкрити схему в повному розмірі">
+      <img src="map.png" alt="Схема корпусів: блок Г ліворуч, блок В у центрі, блок Е праворуч, їдальня над блоком В">
+    </a>
+  </details>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

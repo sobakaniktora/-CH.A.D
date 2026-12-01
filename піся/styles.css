@@ -1,0 +1,169 @@
+:root{
+  --ink:#22343c; --muted:#5b6f75; --line:#d7e2e4;
+  --bg:#eef2f3; --card:#fff;
+  --green:#1e9b62; --green-d:#177f50;
+  --blue:#2563eb;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:"Segoe UI",system-ui,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.45;
+}
+.wrap{max-width:1500px;margin:0 auto;padding:0 24px}
+
+/* ---------- шапка ---------- */
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:19px;letter-spacing:.2px}
+.sub{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+.route-chip{
+  display:flex;align-items:center;gap:8px;
+  background:#f4f8f9;border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-weight:700;font-size:14.5px;
+  white-space:nowrap;
+}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.green{background:var(--green)}
+.dot.blue{background:var(--blue)}
+.arrow{color:var(--muted);font-weight:600}
+
+/* ---------- поверхи ---------- */
+.floors{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;
+}
+.floor-btn{
+  border:1px solid #c9d8da;background:#fff;color:var(--ink);
+  border-radius:10px;padding:9px 16px;
+  font:600 14px "Segoe UI",system-ui,Arial,sans-serif;
+  cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.floor-btn:hover{border-color:var(--green);color:var(--green-d)}
+.floor-btn.active{background:var(--green);border-color:var(--green);color:#fff}
+.floor-btn:focus-visible{outline:3px solid #cfe8dc;outline-offset:1px}
+
+/* ---------- панель керування ---------- */
+main{padding:22px 0 44px}
+.controls{
+  display:flex;align-items:flex-end;flex-wrap:wrap;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px 18px;margin-bottom:16px;
+}
+.field{
+  display:flex;flex-direction:column;gap:5px;
+  font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--muted);
+}
+select{
+  min-width:150px;padding:9px 12px;
+  font:600 15px "Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);
+  background:#fff;border:1px solid #c9d8da;border-radius:10px;cursor:pointer;
+}
+select:hover{border-color:#9db6ba}
+select:focus{outline:3px solid #cfe8dc;border-color:var(--green)}
+.swap{
+  width:40px;height:40px;border-radius:10px;
+  border:1px solid #c9d8da;background:#fff;color:var(--muted);
+  font-size:18px;line-height:1;cursor:pointer;
+}
+.swap:hover{color:var(--green);border-color:var(--green)}
+.go{
+  margin-left:auto;border:0;border-radius:10px;
+  background:var(--green);color:#fff;
+  padding:12px 22px;font:700 14.5px "Segoe UI",system-ui,Arial,sans-serif;
+  cursor:pointer;
+}
+.go:hover{background:var(--green-d)}
+.hint{
+  flex-basis:100%;margin:0;font-size:13px;color:var(--muted);
+}
+.hint.error{color:#c0392b;font-weight:600}
+
+/* ---------- карта ---------- */
+.map-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px;box-shadow:0 10px 30px rgba(34,52,60,.06);
+}
+.plan{display:block;width:100%;height:auto}
+
+/* ---------- зони кабінетів ---------- */
+.room-hit{
+  fill:transparent;cursor:pointer;
+  transition:fill .15s ease, stroke .15s ease;
+  stroke:transparent;stroke-width:2.4;
+}
+.room-hit:hover{fill:rgba(30,155,98,.08)}
+.room-hit.start{fill:rgba(30,155,98,.16);stroke:var(--green)}
+.room-hit.end{fill:rgba(37,99,235,.12);stroke:var(--blue)}
+
+/* ---------- маршрут ---------- */
+.route-case,.route{
+  fill:none;stroke-linecap:round;stroke-linejoin:round;
+  pointer-events:none;
+}
+.route-case{
+  stroke:#fff;stroke-width:10;opacity:.9;
+  stroke-dasharray:1;stroke-dashoffset:0;
+}
+.route{
+  stroke:var(--blue);stroke-width:4.5;
+  stroke-dasharray:1;stroke-dashoffset:0;
+}
+.route-case.animate,.route.animate{animation:draw .6s cubic-bezier(.4,0,.2,1)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+.endpoint{stroke-width:3;fill:#fff;pointer-events:none}
+.start-dot{stroke:var(--green)}
+.end-dot{stroke:var(--blue)}
+.hidden{display:none}
+
+/* ---------- номери кабінетів ---------- */
+.badge{cursor:pointer}
+.badge rect{
+  fill:#fff;stroke:#b9cdd0;stroke-width:1.8;
+  transition:fill .15s ease, stroke .15s ease;
+}
+.badge text{
+  fill:var(--ink);font:700 19px "Segoe UI",system-ui,Arial,sans-serif;
+  text-anchor:middle;pointer-events:none;
+  transition:fill .15s ease;
+}
+.badge:hover rect{stroke:var(--green)}
+.badge:focus{outline:none}
+.badge:focus-visible rect{stroke:var(--green);stroke-width:2.6}
+.badge.start rect{fill:var(--green);stroke:var(--green)}
+.badge.start text{fill:#fff}
+.badge.end rect{fill:var(--blue);stroke:var(--blue)}
+.badge.end text{fill:#fff}
+
+/* ---------- схема корпусів ---------- */
+.campus-map{
+  margin-top:16px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:14px 18px;
+  box-shadow:0 10px 30px rgba(34,52,60,.06);
+}
+.campus-map summary{
+  cursor:pointer;font-weight:700;font-size:15px;color:var(--ink);
+  list-style:none;
+}
+.campus-map summary::-webkit-details-marker{display:none}
+.campus-map summary::before{
+  content:"▸";display:inline-block;margin-right:8px;color:var(--muted);
+  transition:transform .15s ease;
+}
+.campus-map[open] summary::before{transform:rotate(90deg)}
+.campus-note{margin:8px 0 12px;font-size:13px;color:var(--muted);max-width:900px}
+.campus-map a{display:block}
+.campus-map img{
+  display:block;width:100%;height:auto;border-radius:10px;
+  border:1px solid var(--line);background:#fff;
+}
+.campus-map img:hover{border-color:#9db6ba}
+
+@media(max-width:720px){
+  .go{margin-left:0;flex-basis:100%}
+  .route-chip{font-size:13px}
+  .map-card{padding:10px}
+  .wrap{padding:0 14px}
+}
